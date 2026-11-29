@@ -2,37 +2,20 @@
 
 ### From Beginner to Advanced
 
-A responsive ebook landing page with registration and sign-in. After authentication, users can open the ebook using a short-lived signed link from a private Supabase Storage bucket.
+A responsive landing page for the Qiskit Quantum Circuits ebook. Registration and protected page-by-page reading are provided by the existing Qiskit reader.
 
 ## Ebook
 
 - **Title:** Qiskit Quantum Circuits — From Beginner to Advanced
 - **Language:** English
-- **Format:** PDF
+- **Format:** 90-page PDF, shown as watermarked pages after sign-in
 
-## Setup
+## Read the book
 
-1. Create a Supabase project.
-2. In **Authentication → URL Configuration**, add the deployed website URL to the allowed redirect URLs.
-3. Create a **private** Storage bucket named `ebooks`.
-4. Upload the PDF to that bucket with this exact object name: `Qiskit_Quantum_Circuits_ebook_EN.pdf`.
-5. In `index.html`, replace `YOUR_SUPABASE_URL` and `YOUR_SUPABASE_ANON_KEY` with the project's URL and public anon/publishable key. Never put a service-role key in this website.
-6. In Supabase SQL Editor, allow signed-in users to read the ebook object (the bucket must remain private):
+Open the [Qiskit Quantum Circuits reader](https://qiskit-engineering-reader.onrender.com/circuits/read/1). New readers can choose **Register**; existing readers can sign in. Confirm the email address before signing in.
 
-   ```sql
-   create policy "Authenticated users can access ebook"
-   on storage.objects
-   for select
-   to authenticated
-   using (bucket_id = 'ebooks');
-   ```
-
-   This allows authenticated users to request a signed link; the link expires after 60 seconds.
+The PDF is stored with the reader service and is not hosted in this public GitHub Pages repository.
 
 ## Publish with GitHub Pages
 
-In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. The site uses `index.html` and requires no build step.
-
-## Development status
-
-The landing page, responsive styling, registration/sign-in interface, and authenticated ebook-link flow are in place. Connect the Supabase project and upload the PDF before registration and ebook access can work.
+The site is deployed from the `main` branch using the repository's GitHub Actions Pages workflow.
