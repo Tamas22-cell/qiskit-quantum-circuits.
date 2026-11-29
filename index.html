@@ -64,9 +64,9 @@
         <h1>QUANTUM<br><span>CIRCUITS</span></h1>
         <div class="rule"></div>
         <div class="subtitle">From Beginner to Advanced</div>
-        <p class="intro">Start exploring quantum circuits with the Qiskit ebook. Register for an account to access the book, then continue learning at your own pace.</p>
+        <p class="intro">Start exploring quantum circuits with the Qiskit ebook. Open the book to register or sign in, then continue learning at your own pace.</p>
         <div class="actions">
-          <button class="primary" id="accessBtn">Register to access the ebook</button>
+          <button class="primary" id="accessBtn">Register / Sign in to read</button>
           <button class="secondary" id="loginBtn">Sign in</button>
         </div>
         <section class="panel" aria-label="Ebook access">
@@ -99,116 +99,15 @@
         </button>
       </div>
     </main>
-    <footer>© Qiskit Quantum Circuits · Ebook access requires an account.</footer>
+    <footer>© Qiskit Quantum Circuits · Registration required for protected ebook access.</footer>
   </div>
-  <script type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-    // Replace these public values with your Supabase project URL and anon/publishable key.
-    const SUPABASE_URL = "YOUR_SUPABASE_URL";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-    const BUCKET = "ebooks";
-    const PDF_PATH = "Qiskit_Quantum_Circuits_ebook_EN.pdf";
-    const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
-    const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
-    const authBox = document.querySelector("#authBox");
-    const authForm = document.querySelector("#authForm");
-    const submitAuth = document.querySelector("#submitAuth");
-    const notice = document.querySelector("#notice");
-    const ebookBtn = document.querySelector("#ebookBtn");
-    const signoutBtn = document.querySelector("#signoutBtn");
-    let mode = "signup";
-
-    function say(message, kind = "") {
-      notice.textContent = message;
-      notice.className = "notice " + kind;
-    }
-    function setMode(next) {
-      mode = next;
-      submitAuth.textContent = mode === "signup" ? "Create account" : "Sign in";
-      document.querySelector("#password").autocomplete = mode === "signup" ? "new-password" : "current-password";
-      say("");
-    }
-    async function refreshSession() {
-      if (!supabase) return;
-      const { data: { session } } = await supabase.auth.getSession();
-      ebookBtn.style.display = session ? "inline-block" : "none";
-      signoutBtn.style.display = session ? "inline-block" : "none";
-      if (session) say("You are signed in. Select “Open the ebook” to continue.", "ok");
-    }
-
-    function showRegistration() {
-      authBox.classList.add("active");
-      setMode("signup");
-      authBox.scrollIntoView({ behavior: "smooth", block: "center" });
-      if (!configured) say("Registration setup is not connected yet. Add your Supabase project URL and public anon key in index.html.");
-    }
-    document.querySelector("#accessBtn").addEventListener("click", showRegistration);
-    document.querySelector("#bookCover").addEventListener("click", showRegistration);
-    document.querySelector("#loginBtn").addEventListener("click", () => {
-      authBox.classList.add("active");
-      setMode("login");
-      authBox.scrollIntoView({ behavior: "smooth", block: "center" });
-      if (!configured) say("Sign-in setup is not connected yet. Add your Supabase project URL and public anon key in index.html.");
-    });
-    document.querySelector("#showRegister").addEventListener("click", () => setMode("signup"));
-    document.querySelector("#showLogin").addEventListener("click", () => setMode("login"));
-
-    authForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!configured) {
-        say("Registration is not connected yet. Configure Supabase first.", "error");
-        return;
-      }
-      submitAuth.disabled = true;
-      try {
-        const email = document.querySelector("#email").value.trim();
-        const password = document.querySelector("#password").value;
-        const result = mode === "signup"
-          ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: location.href } })
-          : await supabase.auth.signInWithPassword({ email, password });
-        if (result.error) throw result.error;
-        if (mode === "signup" && !result.data.session) {
-          say("Account created. Check your email to confirm it, then sign in.", "ok");
-        } else {
-          say("Signed in successfully.", "ok");
-          await refreshSession();
-        }
-      } catch (error) {
-        say(error.message || "Authentication failed. Please try again.", "error");
-      } finally {
-        submitAuth.disabled = false;
-      }
-    });
-
-    signoutBtn.addEventListener("click", async () => {
-      const { error } = await supabase.auth.signOut();
-      if (error) return say(error.message, "error");
-      ebookBtn.style.display = "none";
-      signoutBtn.style.display = "none";
-      say("You have signed out.");
-    });
-
-    ebookBtn.addEventListener("click", async () => {
-      if (!supabase) return say("Ebook storage is not configured yet.", "error");
-      ebookBtn.disabled = true;
-      try {
-        const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(PDF_PATH, 60);
-        if (error) throw error;
-        window.open(data.signedUrl, "_blank", "noopener,noreferrer");
-        say("Your private ebook link is ready and expires in 60 seconds.", "ok");
-      } catch (error) {
-        say("Could not open the ebook. Check that the private storage bucket, PDF, and access policy are configured.", "error");
-      } finally {
-        ebookBtn.disabled = false;
-      }
-    });
-
-    if (supabase) {
-      supabase.auth.onAuthStateChange(() => refreshSession());
-      refreshSession();
-    }
+  <script>
+    const readerUrl = "https://qiskit-engineering-reader.onrender.com/circuits/read/1";
+    document.querySelector("#accessBtn").addEventListener("click", () => location.href = readerUrl);
+    document.querySelector("#loginBtn").addEventListener("click", () => location.href = readerUrl);
+    document.querySelector("#bookCover").addEventListener("click", () => location.href = readerUrl);
+    document.querySelector("#authBox").remove();
+    document.querySelector("#ebookBtn").remove();
   </script>
 </body>
 </html>
