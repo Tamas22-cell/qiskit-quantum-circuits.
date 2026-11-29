@@ -28,7 +28,8 @@
     .primary{background:linear-gradient(100deg,#ff72d4,#a87dff);color:#11152c}
     .secondary{background:#152c52;border:1px solid #35527e;color:#fff}
     .book-wrap{display:grid;place-items:center;perspective:1000px}
-    .book{position:relative;width:min(100%,360px);aspect-ratio:.69;background:radial-gradient(circle at 50% 46%,#1c5bc0,#123d91 46%,#0b2a69 100%);border:1px solid #86dcff88;border-radius:8px 16px 16px 8px;box-shadow:18px 24px 70px #0008,inset 8px 0 18px #0005;overflow:hidden;padding:36px 26px;text-align:center}
+    .book{position:relative;width:min(100%,360px);aspect-ratio:.69;cursor:pointer;color:inherit;font-family:inherit;background:radial-gradient(circle at 50% 46%,#1c5bc0,#123d91 46%,#0b2a69 100%);border:1px solid #86dcff88;border-radius:8px 16px 16px 8px;box-shadow:18px 24px 70px #0008,inset 8px 0 18px #0005;overflow:hidden;padding:36px 26px;text-align:center}
+    .book:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
     .book:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:33px 33px;opacity:.23;pointer-events:none}
     .book:after{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,#041431aa,#fff1,transparent)}
     .book .tiny,.book h2,.book p,.sphere,.wave{position:relative;z-index:1}
@@ -88,14 +89,14 @@
         </section>
       </section>
       <div class="book-wrap" aria-label="Illustrated Qiskit Quantum Circuits book cover">
-        <div class="book">
+        <button type="button" id="bookCover" class="book" aria-label="Register to access the ebook">
           <div class="tiny">QISKIT</div>
           <h2>QUANTUM<br>CIRCUITS</h2>
           <p class="book-sub">From Beginner to Advanced</p>
           <div class="sphere"></div>
           <p class="equation">|ψ⟩ = α|0⟩ + β|1⟩</p>
           <div class="wave"></div>
-        </div>
+        </button>
       </div>
     </main>
     <footer>© Qiskit Quantum Circuits · Ebook access requires an account.</footer>
@@ -137,12 +138,14 @@
       if (session) say("You are signed in. Select “Open the ebook” to continue.", "ok");
     }
 
-    document.querySelector("#accessBtn").addEventListener("click", () => {
+    function showRegistration() {
       authBox.classList.add("active");
       setMode("signup");
       authBox.scrollIntoView({ behavior: "smooth", block: "center" });
       if (!configured) say("Registration setup is not connected yet. Add your Supabase project URL and public anon key in index.html.");
-    });
+    }
+    document.querySelector("#accessBtn").addEventListener("click", showRegistration);
+    document.querySelector("#bookCover").addEventListener("click", showRegistration);
     document.querySelector("#loginBtn").addEventListener("click", () => {
       authBox.classList.add("active");
       setMode("login");
