@@ -41,6 +41,17 @@
     .sphere:after{content:"";position:absolute;width:72%;height:2px;background:#ff8be0;left:14%;top:48%;transform:rotate(-32deg);box-shadow:0 0 12px #ff8be0}
     .equation{margin:18px 0 0;font:1rem Georgia,serif;color:#e5faff}
     .wave{height:24px;margin-top:15px;background:linear-gradient(165deg,transparent 43%,#ff7ade 45%,transparent 48%),linear-gradient(15deg,transparent 45%,#73e5ff 47%,transparent 50%)}
+    .library{padding:34px 0 70px;border-top:1px solid #ffffff18}
+    .library h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8px}
+    .library-intro{color:var(--muted);margin:0 0 24px}
+    .library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px}
+    .library-card{display:grid;grid-template-columns:135px 1fr;gap:20px;align-items:center;padding:18px;background:#091a37cc;border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+    .library-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
+    .library-card:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+    .library-card img{display:block;width:135px;aspect-ratio:.69;object-fit:cover;border-radius:7px;box-shadow:8px 12px 28px #0007}
+    .library-card h3{margin:0 0 8px;font-size:1.18rem}
+    .library-card p{margin:0;color:var(--muted);line-height:1.55}
+    .library-card strong{display:inline-block;margin-top:16px;color:var(--cyan)}
     .panel{background:#091a37cc;border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:28px;max-width:560px;backdrop-filter:blur(12px)}
     .panel h3{margin:0 0 8px}.panel p{margin:0;color:var(--muted);line-height:1.6}
     .auth{display:none;margin-top:18px;border-top:1px solid #ffffff18;padding-top:18px}
@@ -52,7 +63,7 @@
     .notice{font-size:.86rem;margin-top:12px;color:#d6e4fb;min-height:1.4em;line-height:1.5}
     .notice.error{color:#ffb6c9}.notice.ok{color:#9bf0d0}
     footer{border-top:1px solid #ffffff14;padding:20px 0 32px;color:#90a7cb;font-size:.82rem}
-    @media(max-width:800px){main{grid-template-columns:1fr;gap:38px;padding:44px 0}.book-wrap{order:-1}.book{width:min(76vw,320px)}header{height:72px}.sphere{width:165px;height:165px}}
+    @media(max-width:800px){main{grid-template-columns:1fr;gap:38px;padding:44px 0}.book-wrap{order:-1}.book{width:min(76vw,320px)}header{height:72px}.sphere{width:165px;height:165px}.library-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -99,6 +110,21 @@
         </button>
       </div>
     </main>
+    <section class="library" aria-labelledby="libraryTitle">
+      <div class="eyebrow">More learning resources</div>
+      <h2 id="libraryTitle">Explore the other books</h2>
+      <p class="library-intro">Click a cover to enter the book and create an account.</p>
+      <div class="library-grid">
+        <a class="library-card" href="https://qiskit-engineering-reader.onrender.com/register" aria-label="Open Qiskit Engineering registration">
+          <img src="qiskit-engineering-cover.svg" alt="Qiskit Engineering book cover" loading="lazy">
+          <div><h3>Qiskit Engineering</h3><p>Quantum circuits and practical engineering skills.</p><strong>Register / enter →</strong></div>
+        </a>
+        <a class="library-card" href="https://qiskit-engineering-reader.onrender.com/ai/register" aria-label="Open AI Engineering registration">
+          <img src="ai-engineering-cover.svg" alt="AI Engineering and Machine Learning book cover" loading="lazy">
+          <div><h3>AI Engineering &amp; Machine Learning</h3><p>Learn to build intelligent systems and machine learning workflows.</p><strong>Register / enter →</strong></div>
+        </a>
+      </div>
+    </section>
     <footer>© Qiskit Quantum Circuits · Registration required for protected ebook access.</footer>
   </div>
   <script>
