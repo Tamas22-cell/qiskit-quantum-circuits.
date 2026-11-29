@@ -102,10 +102,11 @@
     <footer>© Qiskit Quantum Circuits · Registration required for protected ebook access.</footer>
   </div>
   <script>
-    const readerUrl = "https://qiskit-engineering-reader.onrender.com/circuits/read/1";
-    document.querySelector("#accessBtn").addEventListener("click", () => location.href = readerUrl);
-    document.querySelector("#loginBtn").addEventListener("click", () => location.href = readerUrl);
-    document.querySelector("#bookCover").addEventListener("click", () => location.href = readerUrl);
+    const registerUrl = "https://qiskit-engineering-reader.onrender.com/circuits/register";
+    const loginUrl = "https://qiskit-engineering-reader.onrender.com/circuits/login";
+    document.querySelector("#accessBtn").addEventListener("click", () => location.href = registerUrl);
+    document.querySelector("#loginBtn").addEventListener("click", () => location.href = loginUrl);
+    document.querySelector("#bookCover").addEventListener("click", () => location.href = registerUrl);
     document.querySelector("#authBox").remove();
     document.querySelector("#ebookBtn").remove();
   </script>
