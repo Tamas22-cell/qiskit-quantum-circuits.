@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071630">
+  <meta name="description" content="Explore Qiskit Quantum Circuits, a beginner-to-advanced ebook about quantum circuits.">
+  <title>Qiskit Quantum Circuits</title>
+  <style>
+    :root{color-scheme:dark;--bg:#06142d;--panel:#0c2043;--line:#24426f;--text:#f4f7ff;--muted:#b3c3df;--pink:#ff75d8;--cyan:#78e4ff}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 76% 22%,#173c78 0,transparent 36%),linear-gradient(145deg,#06142d,#071a39 55%,#0b2450);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+    .wrap{width:min(1120px,92vw);margin:auto}
+    header{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14}
+    .brand{font-weight:800;letter-spacing:.14em;font-size:.9rem}.brand span{color:var(--cyan)}
+    .tag{border:1px solid var(--pink);border-radius:12px;padding:9px 18px;color:#fff;font-size:.8rem;letter-spacing:.12em}
+    main{display:grid;grid-template-columns:1.12fr .88fr;gap:50px;align-items:center;padding:64px 0 74px}
+    .eyebrow{color:var(--cyan);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+    h1{font-size:clamp(2.5rem,6vw,5rem);line-height:.98;letter-spacing:-.055em;margin:18px 0}
+    h1 span{color:#dce9ff}
+    .rule{height:3px;width:180px;background:linear-gradient(90deg,var(--pink),transparent);margin:24px 0}
+    .subtitle{font-family:Georgia,serif;font-style:italic;font-size:1.45rem;color:#e3d6f2}
+    .intro{color:var(--muted);max-width:560px;line-height:1.75;font-size:1.03rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    button{font:inherit;border:0;border-radius:10px;padding:13px 18px;font-weight:750;cursor:pointer;transition:transform .15s,filter .15s}
+    button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .primary{background:linear-gradient(100deg,#ff72d4,#a87dff);color:#11152c}
+    .secondary{background:#152c52;border:1px solid #35527e;color:#fff}
+    .book-wrap{display:grid;place-items:center;perspective:1000px}
+    .book{position:relative;width:min(100%,360px);aspect-ratio:.69;background:radial-gradient(circle at 50% 46%,#1c5bc0,#123d91 46%,#0b2a69 100%);border:1px solid #86dcff88;border-radius:8px 16px 16px 8px;box-shadow:18px 24px 70px #0008,inset 8px 0 18px #0005;overflow:hidden;padding:36px 26px;text-align:center}
+    .book:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:33px 33px;opacity:.23;pointer-events:none}
+    .book:after{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,#041431aa,#fff1,transparent)}
+    .book .tiny,.book h2,.book p,.sphere,.wave{position:relative;z-index:1}
+    .tiny{font-size:.63rem;letter-spacing:.18em;font-weight:800;color:#d8ecff}
+    .book h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.02;margin:24px 0 9px}
+    .book .book-sub{font:italic 1rem Georgia,serif;color:#f6dfff;margin:0}
+    .sphere{width:195px;height:195px;border:1px solid #bbf4ff;border-radius:50%;margin:27px auto 0;background:repeating-radial-gradient(ellipse at center,transparent 0 21px,#a8eeff63 22px 23px),repeating-linear-gradient(0deg,transparent 0 31px,#a8eeff45 32px 33px);box-shadow:0 0 25px #69dcff55;position:relative}
+    .sphere:before{content:"";position:absolute;width:2px;height:100%;background:#b6f4ff;left:50%;top:0}
+    .sphere:after{content:"";position:absolute;width:72%;height:2px;background:#ff8be0;left:14%;top:48%;transform:rotate(-32deg);box-shadow:0 0 12px #ff8be0}
+    .equation{margin:18px 0 0;font:1rem Georgia,serif;color:#e5faff}
+    .wave{height:24px;margin-top:15px;background:linear-gradient(165deg,transparent 43%,#ff7ade 45%,transparent 48%),linear-gradient(15deg,transparent 45%,#73e5ff 47%,transparent 50%)}
+    .panel{background:#091a37cc;border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:28px;max-width:560px;backdrop-filter:blur(12px)}
+    .panel h3{margin:0 0 8px}.panel p{margin:0;color:var(--muted);line-height:1.6}
+    .auth{display:none;margin-top:18px;border-top:1px solid #ffffff18;padding-top:18px}
+    .auth.active{display:block}
+    .tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{padding:9px 12px;font-size:.88rem}
+    form{display:grid;gap:10px}
+    input{width:100%;padding:12px 13px;background:#06142d;border:1px solid #35527e;border-radius:9px;color:#fff;font:inherit}
+    input:focus{outline:2px solid #78e4ff88;border-color:var(--cyan)}
+    .notice{font-size:.86rem;margin-top:12px;color:#d6e4fb;min-height:1.4em;line-height:1.5}
+    .notice.error{color:#ffb6c9}.notice.ok{color:#9bf0d0}
+    footer{border-top:1px solid #ffffff14;padding:20px 0 32px;color:#90a7cb;font-size:.82rem}
+    @media(max-width:800px){main{grid-template-columns:1fr;gap:38px;padding:44px 0}.book-wrap{order:-1}.book{width:min(76vw,320px)}header{height:72px}.sphere{width:165px;height:165px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><div class="brand"><span>Q</span>ISKIT</div><div class="tag">QUANTUM LEARNING</div></header>
+    <main>
+      <section>
+        <div class="eyebrow">A practical learning guide</div>
+        <h1>QUANTUM<br><span>CIRCUITS</span></h1>
+        <div class="rule"></div>
+        <div class="subtitle">From Beginner to Advanced</div>
+        <p class="intro">Start exploring quantum circuits with the Qiskit ebook. Register for an account to access the book, then continue learning at your own pace.</p>
+        <div class="actions">
+          <button class="primary" id="accessBtn">Register to access the ebook</button>
+          <button class="secondary" id="loginBtn">Sign in</button>
+        </div>
+        <section class="panel" aria-label="Ebook access">
+          <h3>Your ebook</h3>
+          <p>Qiskit Quantum Circuits · English PDF</p>
+          <div class="auth" id="authBox">
+            <div class="tabs">
+              <button type="button" class="secondary" id="showRegister">Create account</button>
+              <button type="button" class="secondary" id="showLogin">Sign in</button>
+            </div>
+            <form id="authForm">
+              <input id="email" type="email" autocomplete="email" placeholder="Email address" required>
+              <input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="Password (at least 8 characters)" required>
+              <button class="primary" id="submitAuth" type="submit">Create account</button>
+            </form>
+            <button class="secondary" id="signoutBtn" type="button" style="display:none;margin-top:10px">Sign out</button>
+            <div class="notice" id="notice" role="status" aria-live="polite"></div>
+          </div>
+          <button class="primary" id="ebookBtn" type="button" style="display:none;margin-top:16px">Open the ebook</button>
+        </section>
+      </section>
+      <div class="book-wrap" aria-label="Illustrated Qiskit Quantum Circuits book cover">
+        <div class="book">
+          <div class="tiny">QISKIT</div>
+          <h2>QUANTUM<br>CIRCUITS</h2>
+          <p class="book-sub">From Beginner to Advanced</p>
+          <div class="sphere"></div>
+          <p class="equation">|ψ⟩ = α|0⟩ + β|1⟩</p>
+          <div class="wave"></div>
+        </div>
+      </div>
+    </main>
+    <footer>© Qiskit Quantum Circuits · Ebook access requires an account.</footer>
+  </div>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // Replace these public values with your Supabase project URL and anon/publishable key.
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const BUCKET = "ebooks";
+    const PDF_PATH = "Qiskit_Quantum_Circuits_ebook_EN.pdf";
+    const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+    const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const authBox = document.querySelector("#authBox");
+    const authForm = document.querySelector("#authForm");
+    const submitAuth = document.querySelector("#submitAuth");
+    const notice = document.querySelector("#notice");
+    const ebookBtn = document.querySelector("#ebookBtn");
+    const signoutBtn = document.querySelector("#signoutBtn");
+    let mode = "signup";
+
+    function say(message, kind = "") {
+      notice.textContent = message;
+      notice.className = "notice " + kind;
+    }
+    function setMode(next) {
+      mode = next;
+      submitAuth.textContent = mode === "signup" ? "Create account" : "Sign in";
+      document.querySelector("#password").autocomplete = mode === "signup" ? "new-password" : "current-password";
+      say("");
+    }
+    async function refreshSession() {
+      if (!supabase) return;
+      const { data: { session } } = await supabase.auth.getSession();
+      ebookBtn.style.display = session ? "inline-block" : "none";
+      signoutBtn.style.display = session ? "inline-block" : "none";
+      if (session) say("You are signed in. Select “Open the ebook” to continue.", "ok");
+    }
+
+    document.querySelector("#accessBtn").addEventListener("click", () => {
+      authBox.classList.add("active");
+      setMode("signup");
+      authBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!configured) say("Registration setup is not connected yet. Add your Supabase project URL and public anon key in index.html.");
+    });
+    document.querySelector("#loginBtn").addEventListener("click", () => {
+      authBox.classList.add("active");
+      setMode("login");
+      authBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!configured) say("Sign-in setup is not connected yet. Add your Supabase project URL and public anon key in index.html.");
+    });
+    document.querySelector("#showRegister").addEventListener("click", () => setMode("signup"));
+    document.querySelector("#showLogin").addEventListener("click", () => setMode("login"));
+
+    authForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!configured) {
+        say("Registration is not connected yet. Configure Supabase first.", "error");
+        return;
+      }
+      submitAuth.disabled = true;
+      try {
+        const email = document.querySelector("#email").value.trim();
+        const password = document.querySelector("#password").value;
+        const result = mode === "signup"
+          ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: location.href } })
+          : await supabase.auth.signInWithPassword({ email, password });
+        if (result.error) throw result.error;
+        if (mode === "signup" && !result.data.session) {
+          say("Account created. Check your email to confirm it, then sign in.", "ok");
+        } else {
+          say("Signed in successfully.", "ok");
+          await refreshSession();
+        }
+      } catch (error) {
+        say(error.message || "Authentication failed. Please try again.", "error");
+      } finally {
+        submitAuth.disabled = false;
+      }
+    });
+
+    signoutBtn.addEventListener("click", async () => {
+      const { error } = await supabase.auth.signOut();
+      if (error) return say(error.message, "error");
+      ebookBtn.style.display = "none";
+      signoutBtn.style.display = "none";
+      say("You have signed out.");
+    });
+
+    ebookBtn.addEventListener("click", async () => {
+      if (!supabase) return say("Ebook storage is not configured yet.", "error");
+      ebookBtn.disabled = true;
+      try {
+        const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(PDF_PATH, 60);
+        if (error) throw error;
+        window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+        say("Your private ebook link is ready and expires in 60 seconds.", "ok");
+      } catch (error) {
+        say("Could not open the ebook. Check that the private storage bucket, PDF, and access policy are configured.", "error");
+      } finally {
+        ebookBtn.disabled = false;
+      }
+    });
+
+    if (supabase) {
+      supabase.auth.onAuthStateChange(() => refreshSession());
+      refreshSession();
+    }
+  </script>
+</body>
+</html>
