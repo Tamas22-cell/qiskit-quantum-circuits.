@@ -44,11 +44,11 @@
     .library{padding:34px 0 70px;border-top:1px solid #ffffff18}
     .library h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8px}
     .library-intro{color:var(--muted);margin:0 0 24px}
-    .library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px}
-    .library-card{display:grid;grid-template-columns:135px 1fr;gap:20px;align-items:center;padding:18px;background:#091a37cc;border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+    .library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1120px}
+    .library-card{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px;background:#091a37cc;border:1px solid var(--line);border-radius:16px;color:inherit;text-align:center;text-decoration:none;transition:transform .15s,border-color .15s}
     .library-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
     .library-card:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
-    .library-card img{display:block;width:135px;aspect-ratio:.69;object-fit:cover;border-radius:7px;box-shadow:8px 12px 28px #0007}
+    .library-card img{display:block;width:min(100%,190px);aspect-ratio:.69;object-fit:cover;border-radius:7px;box-shadow:8px 12px 28px #0007}
     .library-card h3{margin:0 0 8px;font-size:1.18rem}
     .library-card p{margin:0;color:var(--muted);line-height:1.55}
     .library-card strong{display:inline-block;margin-top:16px;color:var(--cyan)}
@@ -69,59 +69,22 @@
 <body>
   <div class="wrap">
     <header><div class="brand"><span>Q</span>ISKIT</div><div class="tag">QUANTUM LEARNING</div></header>
-    <main>
-      <section>
-        <div class="eyebrow">A practical learning guide</div>
-        <h1>QUANTUM<br><span>CIRCUITS</span></h1>
-        <div class="rule"></div>
-        <div class="subtitle">From Beginner to Advanced</div>
-        <p class="intro">Start exploring quantum circuits with the Qiskit ebook. Open the book to register or sign in, then continue learning at your own pace.</p>
-        <div class="actions">
-          <button class="primary" id="accessBtn">Register / Sign in to read</button>
-          <button class="secondary" id="loginBtn">Sign in</button>
-        </div>
-        <section class="panel" aria-label="Ebook access">
-          <h3>Your ebook</h3>
-          <p>Qiskit Quantum Circuits · English PDF</p>
-          <div class="auth" id="authBox">
-            <div class="tabs">
-              <button type="button" class="secondary" id="showRegister">Create account</button>
-              <button type="button" class="secondary" id="showLogin">Sign in</button>
-            </div>
-            <form id="authForm">
-              <input id="email" type="email" autocomplete="email" placeholder="Email address" required>
-              <input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="Password (at least 8 characters)" required>
-              <button class="primary" id="submitAuth" type="submit">Create account</button>
-            </form>
-            <button class="secondary" id="signoutBtn" type="button" style="display:none;margin-top:10px">Sign out</button>
-            <div class="notice" id="notice" role="status" aria-live="polite"></div>
-          </div>
-          <button class="primary" id="ebookBtn" type="button" style="display:none;margin-top:16px">Open the ebook</button>
-        </section>
-      </section>
-      <div class="book-wrap" aria-label="Illustrated Qiskit Quantum Circuits book cover">
-        <button type="button" id="bookCover" class="book" aria-label="Register to access the ebook">
-          <div class="tiny">QISKIT</div>
-          <h2>QUANTUM<br>CIRCUITS</h2>
-          <p class="book-sub">From Beginner to Advanced</p>
-          <div class="sphere"></div>
-          <p class="equation">|ψ⟩ = α|0⟩ + β|1⟩</p>
-          <div class="wave"></div>
-        </button>
-      </div>
-    </main>
-    <section class="library" aria-labelledby="libraryTitle">
-      <div class="eyebrow">More learning resources</div>
-      <h2 id="libraryTitle">Explore the other books</h2>
-      <p class="library-intro">Click a cover to enter the book and create an account.</p>
+        <section class="library" aria-labelledby="libraryTitle">
+      <div class="eyebrow">QISKIT LEARNING LIBRARY</div>
+      <h1 id="libraryTitle">Choose a book</h1>
+      <p class="library-intro">Click the book cover to open its own registration and reading area.</p>
       <div class="library-grid">
+        <a class="library-card" href="https://qiskit-engineering-reader.onrender.com/circuits/register" aria-label="Open Qiskit Quantum Circuits registration">
+          <img src="cover.svg" alt="Qiskit Quantum Circuits book cover">
+          <div><h3>Qiskit Quantum Circuits</h3><p>From Beginner to Advanced</p><strong>Register / enter →</strong></div>
+        </a>
         <a class="library-card" href="https://qiskit-engineering-reader.onrender.com/register" aria-label="Open Qiskit Engineering registration">
-          <img src="qiskit-engineering-cover.svg" alt="Qiskit Engineering book cover" loading="lazy">
+          <img src="qiskit-engineering-cover.svg" alt="Qiskit Engineering book cover">
           <div><h3>Qiskit Engineering</h3><p>Quantum circuits and practical engineering skills.</p><strong>Register / enter →</strong></div>
         </a>
         <a class="library-card" href="https://qiskit-engineering-reader.onrender.com/ai/register" aria-label="Open AI Engineering registration">
-          <img src="ai-engineering-cover.svg" alt="AI Engineering and Machine Learning book cover" loading="lazy">
-          <div><h3>AI Engineering &amp; Machine Learning</h3><p>Learn to build intelligent systems and machine learning workflows.</p><strong>Register / enter →</strong></div>
+          <img src="ai-engineering-cover.svg" alt="AI Engineering and Machine Learning book cover">
+          <div><h3>AI Engineering &amp; Machine Learning</h3><p>Build intelligent systems and machine learning workflows.</p><strong>Register / enter →</strong></div>
         </a>
       </div>
     </section>
